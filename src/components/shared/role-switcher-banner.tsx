@@ -26,8 +26,8 @@ export function RoleSwitcherBanner() {
           href="/"
           className={cn(
             "flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors",
-            pathname === "/"
-              ? "bg-[#C75A4B] text-white font-medium"
+            ["/", "/about", "/learning", "/student-life", "/resources", "/contact"].includes(pathname)
+              ? "bg-terracotta-dark text-white font-medium"
               : "text-[#FAF7F3]/80 hover:bg-[#1D4366] hover:text-white"
           )}
         >
@@ -39,8 +39,8 @@ export function RoleSwitcherBanner() {
           href="/student/dashboard"
           className={cn(
             "flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors",
-            pathname.startsWith("/student")
-              ? "bg-[#C75A4B] text-white font-medium"
+            pathname.startsWith("/student/")
+              ? "bg-terracotta-dark text-white font-medium"
               : "text-[#FAF7F3]/80 hover:bg-[#1D4366] hover:text-white"
           )}
         >
@@ -53,7 +53,7 @@ export function RoleSwitcherBanner() {
           className={cn(
             "flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors",
             pathname.startsWith("/teacher")
-              ? "bg-[#C75A4B] text-white font-medium"
+              ? "bg-terracotta-dark text-white font-medium"
               : "text-[#FAF7F3]/80 hover:bg-[#1D4366] hover:text-white"
           )}
         >
@@ -66,7 +66,7 @@ export function RoleSwitcherBanner() {
           className={cn(
             "flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors",
             pathname.startsWith("/admin")
-              ? "bg-[#C75A4B] text-white font-medium"
+              ? "bg-terracotta-dark text-white font-medium"
               : "text-[#FAF7F3]/80 hover:bg-[#1D4366] hover:text-white"
           )}
         >
@@ -79,7 +79,7 @@ export function RoleSwitcherBanner() {
           className={cn(
             "flex items-center gap-1 px-2.5 py-1 rounded-md transition-colors",
             pathname === "/login"
-              ? "bg-[#C75A4B] text-white font-medium"
+              ? "bg-terracotta-dark text-white font-medium"
               : "text-[#FAF7F3]/80 hover:bg-[#1D4366] hover:text-white"
           )}
         >

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, GraduationCap, Users } from "lucide-react";
 import { Container } from "@/components/shared/container";
-import { Button } from "@/components/ui/button";
+import { buttonStyles } from "@/components/ui/button";
 
 export function CtaSection() {
   return (
-    <section className="py-20 lg:py-24 bg-gradient-to-br from-[#C75A4B] via-[#B84E40] to-[#A9473A] text-white relative overflow-hidden">
+    <section className="py-20 lg:py-24 bg-gradient-to-br from-terracotta-dark to-[#913B30] text-white relative overflow-hidden">
 
 
       <Container size="md" className="relative z-10 text-center">
@@ -23,24 +23,12 @@ export function CtaSection() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Link href="/login">
-            <Button
-              size="lg"
-              variant="navy"
-              className="bg-[#12324D] hover:bg-[#0B1F30] text-white shadow-lg text-base px-8 group"
-            >
-              <span>Enter SadanLearn</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
+          <Link href="/login" className={buttonStyles({ size: "lg", variant: "navy", className: "bg-[#12324D] hover:bg-[#0B1F30] text-white shadow-lg text-base px-8 group" })}>
+            <span>Enter SadanLearn</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
-          <a href="#about">
-            <Button
-              variant="outline"
-              size="lg"
-              className="bg-transparent border-white text-white hover:bg-white hover:text-[#C75A4B]"
-            >
-              About the Initiative
-            </Button>
+          <a href="#about" className={buttonStyles({ variant: "outline", size: "lg", className: "bg-transparent border-white text-white hover:bg-white hover:text-[#C75A4B]" })}>
+            About the Initiative
           </a>
         </div>
 

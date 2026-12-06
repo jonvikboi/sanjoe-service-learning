@@ -1,107 +1,68 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import { Container } from "@/components/shared/container";
-import { Button } from "@/components/ui/button";
+import { buttonStyles } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "About School", href: "/about" },
+  { label: "Learning Pillars", href: "/learning" },
+  { label: "Student Life", href: "/student-life" },
+  { label: "Resources", href: "/resources" },
+  { label: "Contact", href: "/contact" },
+];
 
 export function PublicNavbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  return <SchoolNavigation key={pathname} pathname={pathname} />;
+}
 
-  const navLinks = [
-    { label: "About School", href: "#about" },
-    { label: "Learning Pillars", href: "#pillars" },
-    { label: "Student Life", href: "#experience" },
-    { label: "Beyond Classroom", href: "#beyond" },
-    { label: "LMS Preview", href: "#lms-preview" },
-    { label: "Contact", href: "#footer" },
-  ];
-
+function SchoolNavigation({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const navLinks = links.map(({ label, href }) => (
+    <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}
+      onClick={() => setOpen(false)}
+      className={cn("rounded px-2 py-2 text-sm font-medium text-navy hover:text-terracotta-dark",
+        pathname === href && "font-semibold text-terracotta-dark underline decoration-2 underline-offset-4")}>
+      {label}
+    </Link>
+  ));
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#E6D9D4] bg-[#FAF7F3]/95 backdrop-blur-md transition-all">
-      <Container size="lg">
-        <div className="flex h-20 items-center justify-between">
-          {/* Logo & School Name */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#12324D] text-white font-bold text-lg shadow-sm group-hover:bg-[#C75A4B] transition-colors">
-              SS
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-base sm:text-lg tracking-tight text-[#12324D] group-hover:text-[#C75A4B] transition-colors">
-                SadanLearn
-              </span>
-              <span className="text-[11px] font-medium text-[#64748B] tracking-wide">
-                Sanjoe Sadan Convent School
-              </span>
-            </div>
+    <header className="sticky top-0 z-40 border-b border-school-border bg-warm-cream"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}>
+      <Container>
+        <div className="flex min-h-18 items-center justify-between gap-2 py-2">
+          <Link href="/" className="flex min-w-0 items-center gap-2 rounded-xl sm:gap-3">
+            <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-xl bg-navy font-bold text-white sm:size-11">SS</span>
+            <span className="flex flex-col"><strong className="text-base text-navy sm:text-lg">SadanLearn</strong>
+              <span className="hidden text-[11px] text-muted-text sm:block">Sanjoe Sadan Convent School</span></span>
           </Link>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#1F2328]">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-[#12324D]/80 hover:text-[#C75A4B] transition-colors py-1 relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 hover:after:w-full after:bg-[#C75A4B] after:transition-all"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* Primary CTA */}
-          <div className="hidden sm:flex items-center gap-3">
-            <Link href="/login">
-              <Button size="md" className="group shadow-sm">
-                <span>Enter LMS</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </Link>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <div className="flex sm:hidden items-center gap-2">
-            <Link href="/login">
-              <Button size="sm">Enter LMS</Button>
-            </Link>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-[#12324D] hover:bg-[#F8DDD9]/60 border border-[#E6D9D4]"
-              aria-label="Toggle mobile menu"
-            >
-              {mobileMenuOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
+          <nav aria-label="Public navigation" className="hidden items-center gap-1 lg:flex xl:gap-3">{navLinks}</nav>
+          <div className="flex items-center gap-2">
+            <Link href="/login" className={buttonStyles({ size: "sm" })}>Enter SadanLearn</Link>
+            <button ref={trigger} type="button" onClick={() => setOpen(!open)} aria-expanded={open}
+              aria-controls="school-menu" aria-label={open ? "Close menu" : "Open menu"}
+              className="grid size-10 place-items-center rounded-xl border border-school-border text-navy lg:hidden">
+              {open ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
       </Container>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-[#E6D9D4] bg-[#FAF7F3] px-6 py-5 animate-fade-in shadow-lg">
-          <nav className="flex flex-col space-y-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-medium text-[#12324D] hover:text-[#C75A4B] py-2 border-b border-[#E6D9D4]/40"
-              >
-                {link.label}
-              </a>
-            ))}
-            <div className="pt-3">
-              <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
-                <Button className="w-full justify-center">Enter LMS Portal</Button>
-              </Link>
-            </div>
-          </nav>
-        </div>
-      )}
+      <nav id="school-menu" aria-label="Mobile navigation" hidden={!open}
+        className="max-h-[65vh] overflow-y-auto border-t border-school-border px-4 py-2 lg:hidden">
+        <div className="flex flex-col">{navLinks}</div>
+      </nav>
     </header>
   );
 }

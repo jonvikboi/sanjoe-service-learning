@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, School } from "lucide-react";
 import { Container } from "@/components/shared/container";
-import { Button } from "@/components/ui/button";
+import { buttonStyles } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 export function Hero() {
@@ -19,7 +19,7 @@ export function Hero() {
                 <School className="h-3.5 w-3.5 mr-1" />
                 Sanjoe Sadan Convent School
               </Badge>
-              <div className="flex items-center gap-1.5 text-xs text-[#64748B] font-medium bg-white/80 border border-[#E6D9D4] px-3 py-1 rounded-lg">
+              <div className="flex items-center gap-1.5 text-xs text-muted-text font-medium bg-white/80 border border-[#E6D9D4] px-3 py-1 rounded-lg">
                 <MapPin className="h-3 w-3 text-[#C75A4B]" />
                 <span>Banashankari 6th Stage, Bengaluru</span>
               </div>
@@ -38,33 +38,29 @@ export function Hero() {
 
             {/* CTAs */}
             <div className="pt-2 flex flex-wrap items-center gap-4">
-              <Link href="/login">
-                <Button size="lg" className="group shadow-md hover:shadow-lg">
-                  <span>Enter LMS Portal</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
+              <Link href="/login" className={buttonStyles({ size: "lg", className: "group shadow-md hover:shadow-lg" })}>
+                <span>Enter SadanLearn</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
-              <a href="#pillars">
-                <Button variant="outline" size="lg" className="bg-white">
-                  Explore Learning Pillars
-                </Button>
+              <a href="#pillars" className={buttonStyles({ variant: "outline", size: "lg", className: "bg-white" })}>
+                Explore Learning Pillars
               </a>
             </div>
 
             {/* Quick trust metrics */}
             <div className="pt-6 border-t border-[#E6D9D4]/80 grid grid-cols-3 gap-4 max-w-lg">
               <div>
-                <p className="text-xl sm:text-2xl font-bold text-[#12324D]">6–10th</p>
-                <p className="text-xs text-[#64748B] mt-0.5">Primary & High School</p>
+                <p className="text-xl sm:text-2xl font-bold text-[#12324D]">6–10</p>
+                <p className="text-xs text-muted-text mt-0.5">School grades</p>
               </div>
               <div>
-                <p className="text-xl sm:text-2xl font-bold text-[#C75A4B]">100%</p>
-                <p className="text-xs text-[#64748B] mt-0.5">Curriculum Aligned</p>
+                <p className="text-xl sm:text-2xl font-bold text-[#C75A4B]">4</p>
+                <p className="text-xs text-muted-text mt-0.5">Learning pillars</p>
               </div>
               <div>
-                <p className="text-xl sm:text-2xl font-bold text-[#2C5D7D]">3 Langs</p>
-                <p className="text-xs text-[#64748B] mt-0.5">Eng • Kan • Hin</p>
+                <p className="text-xl sm:text-2xl font-bold text-[#2C5D7D]">3 languages</p>
+                <p className="text-xs text-muted-text mt-0.5">Eng • Kan • Hin</p>
               </div>
             </div>
           </div>
@@ -80,7 +76,7 @@ export function Hero() {
                   fill
                   sizes="(max-width: 768px) 100vw, 500px"
                   className="object-cover transition-transform duration-500 hover:scale-105"
-                  priority
+                  preload
                 />
               </div>
 
@@ -90,7 +86,7 @@ export function Hero() {
                   <span className="text-xs font-bold text-[#12324D]">
                     Sanjoe Sadan Campus
                   </span>
-                  <span className="text-[11px] text-[#64748B]">
+                  <span className="text-[11px] text-muted-text">
                     Hemmigepura, Bengaluru
                   </span>
                 </div>
