@@ -26,7 +26,7 @@
   --color-school-border-subtle: #EFE7E3;
   
   --color-dark-text: #1F2328;
-  --color-muted-text: #64748B;
+  --color-muted-text: #556579;
   
   --color-semantic-success: #2E7D32;
   --color-semantic-warning: #F59E0B;
@@ -106,4 +106,47 @@ body {
 
 .animate-fade-in {
   animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.school-site :is(main, section)[id] {
+  scroll-margin-top: 5rem;
+}
+
+.school-site :focus-visible,
+dialog :focus-visible {
+  outline: 3px solid var(--color-calm-blue);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+
+.school-skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 1rem;
+  z-index: 60;
+  transform: translateY(-160%);
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--color-navy);
+  padding: 0.75rem 1rem;
+}
+
+.school-skip:focus {
+  transform: translateY(0);
+}
+
+.school-link {
+  color: var(--color-terracotta-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

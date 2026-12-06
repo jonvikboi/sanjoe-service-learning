@@ -45,7 +45,7 @@ export function AboutSchool() {
                     <h4 className="text-sm font-bold text-[#12324D]">
                       {item.title}
                     </h4>
-                    <p className="mt-1 text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                    <p className="mt-1 text-xs sm:text-sm text-muted-text leading-relaxed">
                       {item.description}
                     </p>
                   </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BookOpen, CalendarDays, Compass, Sparkles, LucideIcon, ArrowRight } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -61,10 +62,10 @@ export function LearningPillars() {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#FAF7F3] flex items-center gap-1.5 text-xs font-semibold text-[#C75A4B] opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span>Explore pillar</span>
+                <Link href={`/learning#${pillar.id}`} className="school-link mt-6 inline-flex items-center gap-1.5 border-t border-school-border-subtle pt-4 text-sm">
+                  <span>Explore the {pillar.title} pillar</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </div>
+                </Link>
               </div>
             );
           })}

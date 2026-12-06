@@ -1,3 +1,4 @@
+import * as React from "react";
 import Link from "next/link";
 import {
   Calculator,
@@ -21,13 +22,16 @@ const subjectIconMap: Record<string, LucideIcon> = {
   Landmark,
 };
 
-interface SubjectCardProps {
+export interface SubjectCardProps {
   subject: SubjectItem;
+  href?: string;
+  onClick?: () => void;
   className?: string;
 }
 
-export function SubjectCard({ subject, className }: SubjectCardProps) {
+export function SubjectCard({ subject, href, onClick, className }: SubjectCardProps) {
   const Icon = subjectIconMap[subject.iconName] || BookOpenText;
+  const targetHref = href || `/student/notes?subject=${encodeURIComponent(subject.name)}`;
 
   return (
     <div
@@ -41,6 +45,7 @@ export function SubjectCard({ subject, className }: SubjectCardProps) {
           <div
             className="flex h-11 w-11 items-center justify-center rounded-xl transition-transform group-hover:scale-105"
             style={{ backgroundColor: `${subject.color}18`, color: subject.color }}
+            aria-hidden="true"
           >
             <Icon className="h-5 w-5" />
           </div>
@@ -50,7 +55,7 @@ export function SubjectCard({ subject, className }: SubjectCardProps) {
         </div>
 
         <div className="mt-4">
-          <h4 className="font-bold text-lg text-[#12324D] group-hover:text-[#C75A4B] transition-colors">
+          <h4 className="font-bold text-lg text-[#12324D] group-hover:text-[#C75A4B] transition-colors leading-snug">
             {subject.name}
           </h4>
           {subject.teacherName && (
@@ -66,11 +71,13 @@ export function SubjectCard({ subject, className }: SubjectCardProps) {
           {subject.resourcesCount} Learning Notes
         </span>
         <Link
-          href={`/student/notes?subject=${encodeURIComponent(subject.name)}`}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#C75A4B] hover:text-[#A9473A] transition-colors"
+          href={targetHref}
+          onClick={onClick}
+          aria-label={`Open ${subject.name} notes`}
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#C75A4B] hover:text-[#A9473A] transition-colors focus-visible:outline-none focus-visible:underline"
         >
           <span>Open</span>
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </div>
     </div>

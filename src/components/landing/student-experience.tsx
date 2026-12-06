@@ -15,7 +15,7 @@ export function StudentExperience() {
     <section id="experience" className="py-20 lg:py-28 bg-[#FAF7F3] border-b border-[#E6D9D4]">
       <Container size="lg">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5 sticky top-28">
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
             <SectionHeading
               badge="Day-to-Day Learning"
               badgeVariant="navy"
@@ -27,7 +27,7 @@ export function StudentExperience() {
               <h4 className="font-bold text-sm text-[#12324D] uppercase tracking-wider">
                 Key Classroom Benefits
               </h4>
-              <ul className="text-xs sm:text-sm text-[#64748B] space-y-2">
+              <ul className="text-xs sm:text-sm text-muted-text space-y-2">
                 <li className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#C75A4B]" />
                   <span>No lost paper notes or unreadable whiteboard photos</span>
@@ -57,7 +57,7 @@ export function StudentExperience() {
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EBF2F7] text-[#2C5D7D]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="text-[11px] font-semibold text-[#64748B] bg-[#FAF7F3] px-2.5 py-1 rounded-md border border-[#E6D9D4]/60">
+                    <span className="text-[11px] font-semibold text-muted-text bg-[#FAF7F3] px-2.5 py-1 rounded-md border border-[#E6D9D4]/60">
                       {item.tag}
                     </span>
                   </div>
@@ -66,7 +66,7 @@ export function StudentExperience() {
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-xs sm:text-sm text-[#64748B] leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-muted-text leading-relaxed">
                     {item.description}
                   </p>
                 </div>
