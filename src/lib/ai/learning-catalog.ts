@@ -1,0 +1,39 @@
+export type CatalogItem = Readonly<{
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  action: string;
+  url?: string;
+  quiz?: readonly { question: string; options: readonly string[]; answer: number; explanation: string }[];
+}>;
+
+const learning: readonly CatalogItem[] = [
+  { id: "shadows", category: "Science", title: "Why shadows change", description: "A shadow forms when an object blocks light. The angle of the light changes its length.", action: "Trace the shadow of the same object twice in one day and compare the lengths.", quiz: [{"question":"When the Sun is lower in the sky, what normally happens to a shadow?","options":["It gets shorter","It grows longer","It disappears"],"answer":1,"explanation":"Light arrives at a shallower angle."},{"question":"Which material makes the clearest shadow?","options":["Clear glass","Air","Thick cardboard"],"answer":2,"explanation":"Cardboard blocks most of the light."}] },
+  { id: "passes", category: "Sports", title: "Make space in a team game", description: "Players without the ball can make a pass easier by moving into open space.", action: "With your teacher's permission, try a three-person passing exercise and count completed passes.", quiz: [{"question":"Where should you move to make a pass easier?","options":["Into open space","Behind a defender","Toward the crowd"],"answer":0,"explanation":"Open space gives a teammate a clearer passing lane."},{"question":"What should you do after passing the ball?","options":["Stop watching","Find space for the next pass","Leave the court"],"answer":1,"explanation":"Staying available helps the team keep the ball moving."}] },
+  { id: "breaks", category: "Health", title: "Take breaks during screen work", description: "A short pause is a chance to change posture and rest your eyes.", action: "Between study tasks, look away from the screen and gently stretch.", quiz: [{"question":"What is a useful screen-break habit?","options":["Switch to another screen","Keep staring at the same spot","Look away and gently change posture"],"answer":2,"explanation":"A break gives you a chance to change what your eyes and body are doing."},{"question":"When can you take a short pause during homework?","options":["Between study tasks","Only once all exams end","Never"],"answer":0,"explanation":"A natural pause between tasks is an easy time to take a break."}] },
+  { id: "algorithms", category: "Technology", title: "An algorithm is a recipe", description: "An algorithm is a sequence of steps for a task. Clear instructions make it easier to spot mistakes.", action: "Write directions for drawing a simple house and see whether a classmate can follow them.", quiz: [{"question":"What is an algorithm?","options":["A device battery","A sequence of steps for a task","A random result"],"answer":1,"explanation":"An algorithm describes what to do and in what order."},{"question":"How could you test your drawing instructions?","options":["Ask someone to follow them exactly","Skip the hardest step","Check only the title"],"answer":0,"explanation":"Watching another person follow the steps can reveal missing instructions."}] },
+  { id: "maps", category: "General Knowledge", title: "Read a map legend", description: "A map legend explains the meaning of its colours, lines, and symbols.", action: "Find two symbols on a local map and explain each one to a partner.", quiz: [{"question":"What explains symbols on a map?","options":["The scale bar","The title","The legend"],"answer":2,"explanation":"A legend matches symbols to meanings."},{"question":"What does a blue line mean on every map?","options":["Always a bus route","Check the legend to find out","Always a river"],"answer":1,"explanation":"Symbols and colours can vary from one map to another."}] },
+  { id: "recall", category: "Study Tips", title: "Practise without looking", description: "Try recalling key ideas from memory, then check what you missed instead of only rereading.", action: "Close your notebook and write three main points, then compare them with your notes.", quiz: [{"question":"Which exercise uses recall?","options":["Highlight every line","Close the notes and write the key points","Copy the chapter title"],"answer":1,"explanation":"Recall means bringing information to mind without looking at your notes."},{"question":"What should you do after trying to recall?","options":["Check against your notes and review what you missed","Assume every answer is right","Ignore the difficult ideas"],"answer":0,"explanation":"Checking your work shows which ideas need more practice."}] },
+];
+const career: readonly CatalogItem[] = [
+  {"id":"nmmss","category":"Scholarships","title":"National Means-cum-Merit Scholarship Scheme (NMMSS)","description":"Merit-cum-means scheme for eligible students selected in Class VIII to support secondary schooling. School-type and income rules apply.","action":"Check your state or UT selection-test notice before looking for the application cycle.","url":"https://www.education.gov.in/en/national-means-cum-merit-scholarship-scheme-nmmss"},
+  {"id":"yasasvi","category":"Scholarships","title":"PM-YASASVI Pre-Matric Scholarship","description":"For eligible OBC, EBC and DNT students in Classes IX–X at government schools, subject to scheme rules.","action":"Read the pre-matric component, and confirm the current state or UT process.","url":"https://socialjustice.gov.in/schemes/101"},
+  {"id":"sc-prematric","category":"Scholarships","title":"Pre-Matric Scholarship for Scheduled Caste Students","description":"The Scheduled Caste student component supports eligible full-time Class IX–X students. Income and domicile rules apply.","action":"Check the Class IX–X component and your state or UT instructions with your school.","url":"https://socialjustice.gov.in/schemes/23"},
+  { id: "nsp", category: "Scholarships", title: "National Scholarship Portal", description: "Find Indian government scholarship schemes and read their eligibility and requirements.", action: "Check the current cycle and ask your school about any verification requirements.", url: "https://scholarships.gov.in/" },
+  { id: "hbcse", category: "Olympiads", title: "HBCSE Science and Mathematics Olympiads", description: "Explore India's national pathways for school-level science and mathematics Olympiads.", action: "Read your subject's eligibility and current registration process before applying.", url: "https://olympiads.hbcse.tifr.res.in/" },
+  { id: "ncs", category: "Career Exploration", title: "National Career Service", description: "Browse career information from India's Ministry of Labour and Employment.", action: "Compare two occupations and write down what you would like to learn about them.", url: "https://ncs.gov.in/" },
+  { id: "streams", category: "Career Exploration", title: "Compare school streams", description: "Science, commerce, and humanities lead to different combinations of subjects. Offerings and entry requirements vary by school.", action: "Compare the subjects, projects, and further-study options with a teacher or school counsellor." },
+];
+
+export type CatalogKind = "learning" | "career";
+export type CatalogProvider = (kind: CatalogKind) => readonly CatalogItem[] | Promise<readonly CatalogItem[]>;
+export const starterCatalog: CatalogProvider = (kind) => kind === "learning" ? learning : career;
+export async function loadLearningCatalog(kind: CatalogKind, provider: CatalogProvider = starterCatalog) { return provider(kind); }
+
+export function filterLearningCatalog(items: readonly CatalogItem[], query: string, category: string) {
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return items.filter((item) => (!category || item.category === category) && words.every((word) =>
+    [item.title, item.description, item.category, item.action].join(" ").toLowerCase().includes(word)
+  ));
+}
