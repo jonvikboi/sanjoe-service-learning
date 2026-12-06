@@ -1,19 +1,21 @@
 import { MongoClient, Db } from "mongodb";
 import mongoose from "mongoose";
 
-const uri = process.env.MONGODB_URI || "mongodb://localhost:27017";
 const dbName = process.env.MONGODB_DB_NAME || "sadanlearn";
 
-if (!process.env.MONGODB_URI && process.env.NODE_ENV === "production") {
-  throw new Error("Please define the MONGODB_URI environment variable inside .env.local");
+function getMongoUri(): string {
+  if (!process.env.MONGODB_URI) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("Please define the MONGODB_URI environment variable.");
+    }
+    return "mongodb://localhost:27017";
+  }
+  return process.env.MONGODB_URI;
 }
 
 /* -------------------------------------------------------------------------- */
 /*                     MongoDB Native Client Singleton                        */
 /* -------------------------------------------------------------------------- */
-
-let client: MongoClient;
-let clientPromise: Promise<MongoClient>;
 
 declare global {
   // eslint-disable-next-line no-var
@@ -22,29 +24,35 @@ declare global {
   var mongooseConn: { conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null } | undefined;
 }
 
-if (process.env.NODE_ENV === "development") {
+function createClientPromise(): Promise<MongoClient> {
+  const uri = getMongoUri();
+  if (process.env.NODE_ENV === "development") {
+    if (!global._mongoClientPromise) {
+      const client = new MongoClient(uri);
+      global._mongoClientPromise = client.connect();
+    }
+    return global._mongoClientPromise;
+  }
+
   if (!global._mongoClientPromise) {
-    client = new MongoClient(uri);
+    const client = new MongoClient(uri);
     global._mongoClientPromise = client.connect();
   }
-  clientPromise = global._mongoClientPromise;
-} else {
-  client = new MongoClient(uri);
-  clientPromise = client.connect();
+  return global._mongoClientPromise;
 }
 
 /**
  * Returns the connected native MongoClient instance.
  */
 export async function getMongoClient(): Promise<MongoClient> {
-  return clientPromise;
+  return createClientPromise();
 }
 
 /**
  * Returns the default SadanLearn database instance.
  */
 export async function getDb(): Promise<Db> {
-  const connectedClient = await clientPromise;
+  const connectedClient = await getMongoClient();
   return connectedClient.db(dbName);
 }
 
@@ -69,7 +77,7 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
       dbName,
     };
 
-    cached!.promise = mongoose.connect(uri, opts).then((mongooseInstance) => {
+    cached!.promise = mongoose.connect(getMongoUri(), opts).then((mongooseInstance) => {
       return mongooseInstance;
     });
   }
@@ -84,5 +92,5 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
   return cached!.conn;
 }
 
-export { clientPromise, dbName };
-export default clientPromise;
+export { dbName };
+export default getMongoClient;
