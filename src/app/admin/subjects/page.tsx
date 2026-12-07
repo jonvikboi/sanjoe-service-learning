@@ -1,25 +1,14 @@
-import { Library } from "lucide-react";
 import { DashboardLayoutShell } from "@/components/dashboard/dashboard-layout-shell";
-import { ModulePlaceholder } from "@/components/dashboard/module-placeholder";
+import { AdminSubjectsView } from "@/components/lms/admin/subjects-admin-view";
 import { MOCK_ADMIN } from "@/lib/mock-data/users";
+import { getAdminSubjects } from "@/lib/services/lms-service";
 
-export default function AdminSubjectsPage() {
+export default async function AdminSubjectsPage() {
+  const subjects = await getAdminSubjects();
+
   return (
     <DashboardLayoutShell user={MOCK_ADMIN}>
-      <ModulePlaceholder
-        title="Subjects & State Syllabus Configuration"
-        category="Administration"
-        description="Define subject curriculum, textbook chapters, subject codes, and color identifiers for each grade."
-        icon={Library}
-        backHref="/admin/dashboard"
-        features={[
-          "Curriculum subjects setup: Math, Science, English, Kannada, Hindi, Social",
-          "Chapter and unit catalog mapping per grade level",
-          "Subject color tokens and visual badge customization",
-          "MongoDB Subject model configuration",
-          "Cross-subject resource linkage for Learning Hub",
-        ]}
-      />
+      <AdminSubjectsView initialSubjects={subjects} />
     </DashboardLayoutShell>
   );
 }

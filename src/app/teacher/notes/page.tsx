@@ -1,25 +1,14 @@
-import { BookOpen } from "lucide-react";
 import { DashboardLayoutShell } from "@/components/dashboard/dashboard-layout-shell";
-import { ModulePlaceholder } from "@/components/dashboard/module-placeholder";
+import { TeacherNotesManagerView } from "@/components/lms/teacher/notes-manager-view";
 import { MOCK_TEACHER } from "@/lib/mock-data/users";
+import { getTeacherNotes } from "@/lib/services/lms-service";
 
-export default function TeacherNotesPage() {
+export default async function TeacherNotesPage() {
+  const notes = await getTeacherNotes();
+
   return (
     <DashboardLayoutShell user={MOCK_TEACHER}>
-      <ModulePlaceholder
-        title="Teacher Notes Repository & File Upload"
-        category="Faculty Portal"
-        description="Upload, organize, and publish chapter revision notes, worksheets, and reference guides for your assigned classes."
-        icon={BookOpen}
-        backHref="/teacher/dashboard"
-        features={[
-          "Class & Subject target selector (e.g. Class 8A / Mathematics)",
-          "PDF/DOCX validation (enforces 25MB max size limit)",
-          "Cloud / GridFS direct upload integration hook",
-          "MongoDB Note metadata indexing & search",
-          "Student download statistics & access logs",
-        ]}
-      />
+      <TeacherNotesManagerView initialNotes={notes} />
     </DashboardLayoutShell>
   );
 }

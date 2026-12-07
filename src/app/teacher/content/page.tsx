@@ -1,25 +1,14 @@
-import { Layers } from "lucide-react";
 import { DashboardLayoutShell } from "@/components/dashboard/dashboard-layout-shell";
-import { ModulePlaceholder } from "@/components/dashboard/module-placeholder";
+import { TeacherContentManagerView } from "@/components/lms/teacher/content-manager-view";
 import { MOCK_TEACHER } from "@/lib/mock-data/users";
+import { getEducationalContent } from "@/lib/services/lms-service";
 
-export default function TeacherContentPage() {
+export default async function TeacherContentPage() {
+  const content = await getEducationalContent();
+
   return (
     <DashboardLayoutShell user={MOCK_TEACHER}>
-      <ModulePlaceholder
-        title="Educational Hub Content Publisher"
-        category="Faculty Portal"
-        description="Contribute learning articles, science trivia, study strategies, and extracurricular discovery materials."
-        icon={Layers}
-        backHref="/teacher/dashboard"
-        features={[
-          "Category selector: Science, General Knowledge, Study Tips, Sports, Health",
-          "Publishing status controls (Draft, Review, Published)",
-          "Age/grade group targeting (Class 6–10)",
-          "Attached illustrations and infographics support",
-          "Direct moderation workflow with administrator",
-        ]}
-      />
+      <TeacherContentManagerView initialContent={content} />
     </DashboardLayoutShell>
   );
 }
