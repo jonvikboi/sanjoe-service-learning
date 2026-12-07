@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { DashboardLayoutShell } from "@/components/dashboard/dashboard-layout-shell";
 import { StatCard } from "@/components/dashboard/stat-card";
-import { Button } from "@/components/ui/button";
+import { buttonStyles } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MOCK_ADMIN } from "@/lib/mock-data/users";
 import {
@@ -68,7 +68,10 @@ export default function AdminDashboardPage() {
     <DashboardLayoutShell user={MOCK_ADMIN}>
       <div className="space-y-8 animate-fade-in">
         {/* Welcome Greeting Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <section
+          aria-label="Administrator Header"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        >
           <div>
             <Badge variant="terracotta" size="sm">
               School Administrative Console
@@ -81,31 +84,33 @@ export default function AdminDashboardPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Link href="/admin/students">
-              <Button variant="outline" size="sm" className="bg-white">
-                <GraduationCap className="h-4 w-4 mr-1.5 text-[#C75A4B]" />
-                <span>Manage Students</span>
-              </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/admin/students"
+              className={buttonStyles({ variant: "outline", size: "sm", className: "bg-white" })}
+            >
+              <GraduationCap className="h-4 w-4 text-[#C75A4B]" />
+              <span>Manage Students</span>
             </Link>
-            <Link href="/admin/teachers">
-              <Button size="sm">
-                <Users className="h-4 w-4 mr-1.5" />
-                <span>Faculty Directory</span>
-              </Button>
+            <Link href="/admin/teachers" className={buttonStyles({ size: "sm" })}>
+              <Users className="h-4 w-4" />
+              <span>Faculty Directory</span>
             </Link>
           </div>
-        </div>
+        </section>
 
-        {/* 4 Summary Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* Institutional Overview Metrics */}
+        <section
+          aria-label="Institutional Metrics"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+        >
           {ADMIN_DASHBOARD_STATS.map((stat, idx) => (
             <StatCard key={idx} {...stat} />
           ))}
-        </div>
+        </section>
 
-        {/* Management Portals Grid */}
-        <div>
+        {/* Quick Management Links */}
+        <section aria-label="Platform Management Modules">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-xl font-bold text-[#12324D]">
@@ -155,18 +160,20 @@ export default function AdminDashboardPage() {
               );
             })}
           </div>
-        </div>
+        </section>
 
-        {/* 2-Column User Roster & System Log Feed */}
+        {/* Recent Activity & System Logs */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Recent Active Users */}
-          <div className="lg:col-span-6 rounded-2xl border border-[#E6D9D4] bg-white p-6 shadow-xs">
+          <section
+            aria-label="Recent Account Activity"
+            className="lg:col-span-6 rounded-2xl border border-[#E6D9D4] bg-white p-6 shadow-xs"
+          >
             <div className="flex items-center justify-between pb-4 border-b border-[#FAF7F3]">
               <div className="flex items-center gap-2">
                 <UserCheck className="h-4 w-4 text-[#C75A4B]" />
-                <h3 className="font-bold text-base text-[#12324D]">
+                <h2 className="font-bold text-base text-[#12324D]">
                   Recent Account Activity
-                </h3>
+                </h2>
               </div>
               <span className="text-xs text-[#64748B]">Active Sessions</span>
             </div>
@@ -193,16 +200,18 @@ export default function AdminDashboardPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </section>
 
-          {/* Platform Event Logs */}
-          <div className="lg:col-span-6 rounded-2xl border border-[#E6D9D4] bg-[#FFFDF9] p-6 shadow-xs">
+          <section
+            aria-label="System Operation Logs"
+            className="lg:col-span-6 rounded-2xl border border-[#E6D9D4] bg-[#FFFDF9] p-6 shadow-xs"
+          >
             <div className="flex items-center justify-between pb-4 border-b border-[#E6D9D4]">
               <div className="flex items-center gap-2">
                 <Activity className="h-4 w-4 text-[#2C5D7D]" />
-                <h3 className="font-bold text-base text-[#12324D]">
+                <h2 className="font-bold text-base text-[#12324D]">
                   System Operation Logs
-                </h3>
+                </h2>
               </div>
               <Badge variant="blue" size="sm">
                 Live Audit
@@ -229,7 +238,7 @@ export default function AdminDashboardPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </DashboardLayoutShell>

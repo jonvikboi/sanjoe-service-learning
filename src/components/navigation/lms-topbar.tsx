@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { UserProfile } from "@/types";
 import { Badge } from "@/components/ui/badge";
+import { logoutAction } from "@/app/login/actions";
 
 interface LmsTopbarProps {
   user: UserProfile;
@@ -113,16 +114,19 @@ export function LmsTopbar({ user, onMenuClick }: LmsTopbarProps) {
                   onClick={() => setProfileOpen(false)}
                 >
                   <Sparkles className="h-3.5 w-3.5 text-[#C75A4B]" />
-                  <span>Public School Website</span>
+                  <span>School Portal Home</span>
                 </Link>
-                <Link
-                  href="/login"
-                  className="flex items-center gap-2 px-3 py-2 text-xs text-[#C62828] hover:bg-rose-50 rounded-lg transition-colors"
-                  onClick={() => setProfileOpen(false)}
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setProfileOpen(false);
+                    await logoutAction();
+                  }}
+                  className="flex w-full items-center gap-2 px-3 py-2 text-xs text-[#C62828] hover:bg-rose-50 rounded-lg transition-colors cursor-pointer text-left"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   <span>Sign Out / Switch</span>
-                </Link>
+                </button>
               </div>
             </div>
           )}

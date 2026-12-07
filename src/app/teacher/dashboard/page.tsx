@@ -8,7 +8,7 @@ import {
 import { DashboardLayoutShell } from "@/components/dashboard/dashboard-layout-shell";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { QuickActionCard } from "@/components/dashboard/quick-action-card";
-import { Button } from "@/components/ui/button";
+import { buttonStyles } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MOCK_TEACHER } from "@/lib/mock-data/users";
 import {
@@ -24,7 +24,10 @@ export default function TeacherDashboardPage() {
     <DashboardLayoutShell user={MOCK_TEACHER}>
       <div className="space-y-8 animate-fade-in">
         {/* Welcome Greeting Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <section
+          aria-label="Faculty Greeting"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        >
           <div>
             <Badge variant="navy" size="sm">
               Teaching Faculty Portal
@@ -37,24 +40,23 @@ export default function TeacherDashboardPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Link href="/teacher/notes">
-              <Button variant="outline" size="sm" className="bg-white">
-                <FileUp className="h-4 w-4 mr-1.5 text-[#C75A4B]" />
-                <span>Upload Notes</span>
-              </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/teacher/notes"
+              className={buttonStyles({ variant: "outline", size: "sm", className: "bg-white" })}
+            >
+              <FileUp className="h-4 w-4 text-[#C75A4B]" />
+              <span>Upload Notes</span>
             </Link>
-            <Link href="/teacher/homework">
-              <Button size="sm">
-                <PlusCircle className="h-4 w-4 mr-1.5" />
-                <span>Create Homework</span>
-              </Button>
+            <Link href="/teacher/homework" className={buttonStyles({ size: "sm" })}>
+              <PlusCircle className="h-4 w-4" />
+              <span>Create Homework</span>
             </Link>
           </div>
-        </div>
+        </section>
 
-        {/* 3 Quick Action Banners */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {/* Quick-Create Actions */}
+        <section aria-label="Quick Actions" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <QuickActionCard
             title="Upload Class Notes"
             description="Share PDFs & study materials directly with your assigned classes."
@@ -76,21 +78,20 @@ export default function TeacherDashboardPage() {
             href="/teacher/announcements"
             colorVariant="blue"
           />
-        </div>
+        </section>
 
-        {/* 3 Summary Stats */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        {/* Class Stats */}
+        <section aria-label="Class Statistics" className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {TEACHER_DASHBOARD_STATS.map((stat, idx) => (
             <StatCard key={idx} {...stat} />
           ))}
-        </div>
+        </section>
 
         {/* Main 2-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column: Assigned Classes & Active Homework */}
+          {/* Left Column */}
           <div className="lg:col-span-8 space-y-8">
-            {/* My Assigned Classes */}
-            <div>
+            <section aria-label="Assigned Classes">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h2 className="text-xl font-bold text-[#12324D]">
@@ -117,22 +118,24 @@ export default function TeacherDashboardPage() {
                       </span>
                     </div>
 
-                    <h4 className="mt-3 text-lg font-bold text-[#12324D]">
+                    <h3 className="mt-3 text-lg font-bold text-[#12324D]">
                       {cls.name}
-                    </h4>
+                    </h3>
                     <p className="text-xs text-[#64748B] mt-0.5">
                       Class Teacher: {cls.classTeacher}
                     </p>
 
                     <div className="mt-4 pt-3 border-t border-[#FAF7F3] flex items-center justify-between">
                       <Link
-                        href={`/teacher/notes?classId=${cls.id}`}
+                        href="/teacher/notes"
                         className="text-xs font-semibold text-[#12324D] hover:text-[#C75A4B]"
                       >
                         Notes Repository
                       </Link>
                       <Link
-                        href={`/teacher/submissions?classId=${cls.id}`}
+                        href={`/teacher/submissions?className=${encodeURIComponent(
+                          `${cls.grade} ${cls.section === "Section A" ? "A" : "B"}`.replace(" ", "")
+                        )}`}
                         className="text-xs font-semibold text-[#C75A4B] hover:underline"
                       >
                         Submissions →
@@ -141,11 +144,11 @@ export default function TeacherDashboardPage() {
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
 
-            {/* Active Assignments & Submission Progress */}
-            <div>
-              <div className="flex items-center justify-between mb-4">
+            {/* Active Assignments */}
+            <section aria-label="Active Assignments">
+              <div className="flex items-center justify-between gap-2 mb-4">
                 <div>
                   <h2 className="text-xl font-bold text-[#12324D]">
                     Active Assignments
@@ -156,7 +159,7 @@ export default function TeacherDashboardPage() {
                 </div>
                 <Link
                   href="/teacher/homework"
-                  className="text-xs font-semibold text-[#C75A4B] hover:underline"
+                  className="text-xs font-semibold text-[#C75A4B] hover:underline shrink-0"
                 >
                   Manage All Homework →
                 </Link>
@@ -184,9 +187,9 @@ export default function TeacherDashboardPage() {
                               {hw.grade}
                             </span>
                           </div>
-                          <h4 className="mt-1 font-bold text-base text-[#12324D]">
+                          <h3 className="mt-1 font-bold text-base text-[#12324D]">
                             {hw.title}
-                          </h4>
+                          </h3>
                         </div>
 
                         <div className="text-right">
@@ -197,7 +200,6 @@ export default function TeacherDashboardPage() {
                         </div>
                       </div>
 
-                      {/* Progress bar */}
                       <div className="mt-4">
                         <div className="h-2 w-full overflow-hidden rounded-full bg-[#E6D9D4]">
                           <div
@@ -207,7 +209,7 @@ export default function TeacherDashboardPage() {
                         </div>
                       </div>
 
-                      <div className="mt-3 pt-3 border-t border-[#FAF7F3] flex items-center justify-between text-xs text-[#64748B]">
+                      <div className="mt-3 pt-3 border-t border-[#FAF7F3] flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
                         <span className="flex items-center gap-1 text-[#C75A4B]">
                           <Clock className="h-3.5 w-3.5" />
                           Due: {hw.dueDate}
@@ -224,17 +226,19 @@ export default function TeacherDashboardPage() {
                   );
                 })}
               </div>
-            </div>
+            </section>
           </div>
 
-          {/* Right Rail: Recent Submissions Needing Review & Activity */}
+          {/* Right Rail: Pending Submissions Queue & Activity */}
           <div className="lg:col-span-4 space-y-6">
-            {/* Recent Submissions */}
-            <div className="rounded-2xl border border-[#E6D9D4] bg-[#FFFDF9] p-5 shadow-xs">
+            <section
+              aria-label="Pending Submissions Queue"
+              className="rounded-2xl border border-[#E6D9D4] bg-[#FFFDF9] p-5 shadow-xs"
+            >
               <div className="flex items-center justify-between pb-3 border-b border-[#E6D9D4]">
-                <h3 className="font-bold text-sm text-[#12324D]">
-                  Recent Submissions
-                </h3>
+                <h2 className="font-bold text-sm text-[#12324D]">
+                  Pending Submissions Queue
+                </h2>
                 <Badge variant="blue" size="sm">
                   Review Queue
                 </Badge>
@@ -261,7 +265,7 @@ export default function TeacherDashboardPage() {
                         variant={sub.status === "REVIEWED" ? "success" : "terracotta"}
                         size="sm"
                       >
-                        {sub.status}
+                        {sub.status === "REVIEWED" ? "Graded" : sub.status}
                       </Badge>
                     </div>
                   </div>
@@ -269,20 +273,27 @@ export default function TeacherDashboardPage() {
               </div>
 
               <div className="mt-4 pt-3 border-t border-[#E6D9D4]">
-                <Link href="/teacher/submissions">
-                  <Button variant="outline" size="sm" className="w-full justify-center">
-                    <span>Open Submission Manager</span>
-                    <ArrowRight className="h-3.5 w-3.5 ml-1" />
-                  </Button>
+                <Link
+                  href="/teacher/submissions"
+                  className={buttonStyles({
+                    variant: "outline",
+                    size: "sm",
+                    className: "w-full justify-center bg-white",
+                  })}
+                >
+                  <span>Open Submission Manager</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-            </div>
+            </section>
 
-            {/* Activity Stream */}
-            <div className="rounded-2xl border border-[#E6D9D4] bg-white p-5 shadow-xs">
-              <h3 className="font-bold text-sm text-[#12324D] pb-3 border-b border-[#FAF7F3]">
+            <section
+              aria-label="Recent Department Activity"
+              className="rounded-2xl border border-[#E6D9D4] bg-white p-5 shadow-xs"
+            >
+              <h2 className="font-bold text-sm text-[#12324D] pb-3 border-b border-[#FAF7F3]">
                 Recent Department Activity
-              </h3>
+              </h2>
 
               <div className="mt-3 space-y-3 text-xs">
                 {TEACHER_RECENT_ACTIVITY.map((act) => (
@@ -297,7 +308,7 @@ export default function TeacherDashboardPage() {
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
           </div>
         </div>
       </div>

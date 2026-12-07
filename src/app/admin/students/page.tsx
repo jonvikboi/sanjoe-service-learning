@@ -1,25 +1,14 @@
-import { GraduationCap } from "lucide-react";
 import { DashboardLayoutShell } from "@/components/dashboard/dashboard-layout-shell";
-import { ModulePlaceholder } from "@/components/dashboard/module-placeholder";
+import { AdminStudentsView } from "@/components/lms/admin/students-admin-view";
 import { MOCK_ADMIN } from "@/lib/mock-data/users";
+import { getAdminStudents } from "@/lib/services/lms-service";
 
-export default function AdminStudentsPage() {
+export default async function AdminStudentsPage() {
+  const students = await getAdminStudents();
+
   return (
     <DashboardLayoutShell user={MOCK_ADMIN}>
-      <ModulePlaceholder
-        title="Student Directory & Enrollment Management"
-        category="Administration"
-        description="Register students, assign classes & sections, manage roll numbers, and review student platform status."
-        icon={GraduationCap}
-        backHref="/admin/dashboard"
-        features={[
-          "Batch student CSV import & student profile creation",
-          "Class & Section reassignments across academic years",
-          "Password reset & parent guardian linkage controls",
-          "Student search by Roll Number, Name, or Grade",
-          "MongoDB Enrollment model synchronization",
-        ]}
-      />
+      <AdminStudentsView initialStudents={students} />
     </DashboardLayoutShell>
   );
 }

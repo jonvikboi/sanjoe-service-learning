@@ -44,9 +44,11 @@ export interface NoteItem {
   fileSize: string;
   uploadedAt: string;
   downloadsCount: number;
+  summary?: string;
+  fileType?: "pdf" | "doc" | "sheet";
 }
 
-export type HomeworkStatus = "PENDING" | "SUBMITTED" | "LATE" | "REVIEWED";
+export type HomeworkStatus = "PENDING" | "SUBMITTED" | "LATE" | "REVIEWED" | "OVERDUE";
 
 export interface HomeworkItem {
   id: string;
@@ -60,12 +62,16 @@ export interface HomeworkItem {
   totalStudents?: number;
   teacherName: string;
   hasAttachment?: boolean;
+  attachmentName?: string;
+  submittedAt?: string;
+  submissionLink?: string;
 }
 
 export interface SubmissionItem {
   id: string;
   homeworkId: string;
   homeworkTitle: string;
+  className?: string;
   studentName: string;
   studentRoll: string;
   submittedAt: string;
@@ -93,6 +99,7 @@ export interface StudyTaskItem {
   scheduledDate: string;
   durationMinutes: number;
   completed: boolean;
+  priority?: "LOW" | "MEDIUM" | "HIGH";
 }
 
 export interface LearningToolItem {
@@ -115,4 +122,99 @@ export interface DashboardStat {
     isPositive: boolean;
   };
   accentColor?: "terracotta" | "navy" | "pink" | "blue" | "success";
+}
+
+export interface EnrolledClassItem {
+  id: string;
+  subject: string;
+  code: string;
+  grade: string;
+  section: string;
+  teacherName: string;
+  teacherEmail: string;
+  scheduleDays: string;
+  timeSlot: string;
+  room: string;
+  syllabusProgress: number;
+  nextTopic: string;
+  resourcesCount: number;
+  color: string;
+}
+
+export interface LearningModuleItem {
+  id: string;
+  hub: "learning" | "languages" | "math";
+  title: string;
+  subtitle: string;
+  category: string;
+  level: "Foundation" | "Intermediate" | "Challenge";
+  progress: number;
+  lessonsCount: number;
+  duration: string;
+  samplePrompt: string;
+  highlights: string[];
+}
+
+export interface OpportunityItem {
+  id: string;
+  title: string;
+  category: "Competition" | "Olympiad" | "Workshop" | "Scholarship";
+  organizer: string;
+  deadline: string;
+  eligibility: string;
+  mode: "Online" | "Campus" | "Hybrid";
+  description: string;
+  badge: string;
+  status: "OPEN" | "CLOSING_SOON";
+  stepsToApply: string[];
+}
+
+export interface EducationalContentItem {
+  id: string;
+  title: string;
+  category: "Science Curiosity" | "Study Strategy" | "Wellness" | "General Knowledge" | "Math Concept";
+  targetGrade: string;
+  summary: string;
+  body: string;
+  author: string;
+  publishedAt: string;
+  status: "PUBLISHED" | "DRAFT";
+  featured?: boolean;
+}
+
+export interface AdminStudentRecord {
+  id: string;
+  name: string;
+  email: string;
+  rollNumber: string;
+  grade: string;
+  section: string;
+  guardianName: string;
+  attendanceRate: number;
+  status: "ACTIVE" | "INACTIVE";
+  enrolledAt: string;
+}
+
+export interface AdminTeacherRecord {
+  id: string;
+  name: string;
+  email: string;
+  employeeId: string;
+  department: string;
+  designation: string;
+  subjects: string[];
+  assignedClasses: string[];
+  status: "ACTIVE" | "ON_LEAVE";
+}
+
+export interface AdminSubjectRecord {
+  id: string;
+  name: string;
+  code: string;
+  grade: string;
+  department: string;
+  leadTeacher: string;
+  chaptersCount: number;
+  resourcesCount: number;
+  status: "ACTIVE" | "ARCHIVED";
 }

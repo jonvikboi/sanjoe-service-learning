@@ -6,6 +6,7 @@ import {
   Calculator,
   CheckCircle2,
   Circle,
+  Sparkles,
 } from "lucide-react";
 import { DashboardLayoutShell } from "@/components/dashboard/dashboard-layout-shell";
 import { StatCard } from "@/components/dashboard/stat-card";
@@ -13,7 +14,8 @@ import { FeaturedLearningCard } from "@/components/dashboard/featured-learning-c
 import { SubjectCard } from "@/components/dashboard/subject-card";
 import { HomeworkCard } from "@/components/dashboard/homework-card";
 import { RecentNoteCard } from "@/components/dashboard/recent-note-card";
-import { Button } from "@/components/ui/button";
+import { QuickActionCard } from "@/components/dashboard/quick-action-card";
+import { buttonStyles } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MOCK_STUDENT } from "@/lib/mock-data/users";
 import {
@@ -27,17 +29,24 @@ import {
 } from "@/lib/mock-data/student";
 
 export default function StudentDashboardPage() {
+  const completedCount = STUDENT_TODAY_TASKS.filter((t) => t.completed).length;
+
   return (
     <DashboardLayoutShell user={MOCK_STUDENT}>
       <div className="space-y-8 animate-fade-in">
-        {/* Welcome Greeting Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* 1. Greeting */}
+        <section
+          aria-label="Student Greeting"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        >
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Badge variant="terracotta" size="sm">
                 {MOCK_STUDENT.grade} • {MOCK_STUDENT.section}
               </Badge>
-              <span className="text-xs text-[#64748B]">Roll No: {MOCK_STUDENT.rollNumber}</span>
+              <span className="text-xs text-[#64748B]">
+                Roll No: {MOCK_STUDENT.rollNumber}
+              </span>
             </div>
             <h1 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-[#12324D]">
               Good morning, {MOCK_STUDENT.name}.
@@ -47,57 +56,59 @@ export default function StudentDashboardPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Link href="/student/planner">
-              <Button variant="outline" size="sm" className="bg-white">
-                <CalendarDays className="h-4 w-4 mr-1.5 text-[#C75A4B]" />
-                <span>Open Planner</span>
-              </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/student/planner"
+              className={buttonStyles({ variant: "outline", size: "sm", className: "bg-white" })}
+            >
+              <CalendarDays className="h-4 w-4 text-[#C75A4B]" />
+              <span>Open Planner</span>
             </Link>
-            <Link href="/student/math">
-              <Button size="sm">
-                <Calculator className="h-4 w-4 mr-1.5" />
-                <span>Math Solver</span>
-              </Button>
+            <Link href="/student/math" className={buttonStyles({ size: "sm" })}>
+              <Calculator className="h-4 w-4" />
+              <span>Math Solver</span>
             </Link>
           </div>
-        </div>
+        </section>
 
-        {/* 3 Summary Metric Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        {/* 2. Summary Cards */}
+        <section aria-label="Learning Summary" className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {STUDENT_DASHBOARD_STATS.map((stat, idx) => (
             <StatCard key={idx} {...stat} />
           ))}
-        </div>
+        </section>
 
-        {/* Featured Learning + Upcoming Deadlines Grid */}
+        {/* Main 12-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Main Left Column: Featured Today + Subjects */}
+          {/* Left Column */}
           <div className="lg:col-span-8 space-y-8">
-            {/* Featured Learning Panel */}
-            <FeaturedLearningCard
-              subject={STUDENT_TODAYS_LEARNING.subject}
-              chapter={STUDENT_TODAYS_LEARNING.chapter}
-              topic={STUDENT_TODAYS_LEARNING.topic}
-              progress={STUDENT_TODAYS_LEARNING.progress}
-              estimatedTime={STUDENT_TODAYS_LEARNING.estimatedTime}
-              resourcesCount={STUDENT_TODAYS_LEARNING.resourcesCount}
-            />
+            {/* 3. Today's Learning */}
+            <section aria-label="Today's Learning">
+              <FeaturedLearningCard
+                subject={STUDENT_TODAYS_LEARNING.subject}
+                chapter={STUDENT_TODAYS_LEARNING.chapter}
+                topic={STUDENT_TODAYS_LEARNING.topic}
+                progress={STUDENT_TODAYS_LEARNING.progress}
+                estimatedTime={STUDENT_TODAYS_LEARNING.estimatedTime}
+                resourcesCount={STUDENT_TODAYS_LEARNING.resourcesCount}
+                actionHref={STUDENT_TODAYS_LEARNING.actionHref}
+              />
+            </section>
 
-            {/* My Subjects Section */}
-            <div>
-              <div className="flex items-center justify-between mb-4">
+            {/* 4. Subjects */}
+            <section aria-label="My Subjects">
+              <div className="flex items-center justify-between gap-2 mb-4">
                 <div>
                   <h2 className="text-xl font-bold text-[#12324D]">My Subjects</h2>
                   <p className="text-xs text-[#64748B]">
-                    Enrolled classes & chapter notes repository
+                    Enrolled classes &amp; chapter notes repository
                   </p>
                 </div>
                 <Link
                   href="/student/classes"
-                  className="text-xs font-semibold text-[#C75A4B] hover:underline"
+                  className="text-xs font-semibold text-[#C75A4B] hover:underline shrink-0"
                 >
-                  View All Subjects →
+                  View All Classes →
                 </Link>
               </div>
 
@@ -106,11 +117,11 @@ export default function StudentDashboardPage() {
                   <SubjectCard key={subject.id} subject={subject} />
                 ))}
               </div>
-            </div>
+            </section>
 
-            {/* Recent Uploaded Notes */}
-            <div>
-              <div className="flex items-center justify-between mb-4">
+            {/* Recently Added Notes */}
+            <section aria-label="Recently Added Notes">
+              <div className="flex items-center justify-between gap-2 mb-4">
                 <div>
                   <h2 className="text-xl font-bold text-[#12324D]">
                     Recently Added Notes
@@ -121,7 +132,7 @@ export default function StudentDashboardPage() {
                 </div>
                 <Link
                   href="/student/notes"
-                  className="text-xs font-semibold text-[#C75A4B] hover:underline"
+                  className="text-xs font-semibold text-[#C75A4B] hover:underline shrink-0"
                 >
                   All Notes ({STUDENT_RECENT_NOTES.length}) →
                 </Link>
@@ -132,13 +143,16 @@ export default function StudentDashboardPage() {
                   <RecentNoteCard key={note.id} note={note} />
                 ))}
               </div>
-            </div>
+            </section>
           </div>
 
-          {/* Right Rail: Upcoming Homework & Today's Study Tasks */}
+          {/* Right Rail */}
           <div className="lg:col-span-4 space-y-6">
-            {/* Upcoming Homework Rail */}
-            <div className="rounded-2xl border border-[#E6D9D4] bg-[#FFFDF9] p-5 shadow-xs">
+            {/* 5. Upcoming Homework */}
+            <section
+              aria-label="Upcoming Homework"
+              className="rounded-2xl border border-[#E6D9D4] bg-[#FFFDF9] p-5 shadow-xs"
+            >
               <div className="flex items-center justify-between pb-3 border-b border-[#E6D9D4]">
                 <div className="flex items-center gap-2">
                   <ClipboardList className="h-4 w-4 text-[#C75A4B]" />
@@ -158,17 +172,25 @@ export default function StudentDashboardPage() {
               </div>
 
               <div className="mt-4 pt-3 border-t border-[#E6D9D4]">
-                <Link href="/student/homework">
-                  <Button variant="outline" size="sm" className="w-full justify-center">
-                    <span>View Homework Hub</span>
-                    <ArrowRight className="h-3.5 w-3.5 ml-1" />
-                  </Button>
+                <Link
+                  href="/student/homework"
+                  className={buttonStyles({
+                    variant: "outline",
+                    size: "sm",
+                    className: "w-full justify-center bg-white",
+                  })}
+                >
+                  <span>View Homework Hub</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-            </div>
+            </section>
 
             {/* Today's Study Checklist */}
-            <div className="rounded-2xl border border-[#E6D9D4] bg-white p-5 shadow-xs">
+            <section
+              aria-label="Today's Study Tasks"
+              className="rounded-2xl border border-[#E6D9D4] bg-white p-5 shadow-xs"
+            >
               <div className="flex items-center justify-between pb-3 border-b border-[#FAF7F3]">
                 <div className="flex items-center gap-2">
                   <CalendarDays className="h-4 w-4 text-[#2C5D7D]" />
@@ -176,7 +198,9 @@ export default function StudentDashboardPage() {
                     Today&apos;s Study Tasks
                   </h2>
                 </div>
-                <span className="text-xs text-[#64748B]">1 / 3 done</span>
+                <span className="text-xs text-[#64748B]">
+                  {completedCount} / {STUDENT_TODAY_TASKS.length} done
+                </span>
               </div>
 
               <div className="mt-3 space-y-2.5">
@@ -209,29 +233,39 @@ export default function StudentDashboardPage() {
                   </div>
                 ))}
               </div>
-            </div>
+            </section>
 
-            {/* Learning Tools Quick Navigation */}
-            <div className="rounded-2xl border border-[#E6D9D4] bg-white p-5 shadow-xs space-y-3">
-              <h2 className="font-bold text-sm text-[#12324D]">
-                Self-Learning Tools
-              </h2>
+            {/* 6. Learning Tools */}
+            <section
+              aria-label="Learning Tools"
+              className="rounded-2xl border border-[#E6D9D4] bg-white p-5 shadow-xs space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-[#C75A4B]" />
+                  <h2 className="font-bold text-sm text-[#12324D]">
+                    Learning Tools
+                  </h2>
+                </div>
+                <Badge variant="pink" size="sm">
+                  {STUDENT_LEARNING_TOOLS.length} Tools
+                </Badge>
+              </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {STUDENT_LEARNING_TOOLS.map((tool) => (
-                  <Link
+                  <QuickActionCard
                     key={tool.id}
+                    title={tool.title}
+                    description={tool.description}
+                    iconName={tool.iconName}
                     href={tool.href}
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-[#E6D9D4]/60 hover:border-[#C75A4B] hover:bg-[#F8DDD9]/30 transition-all text-xs font-medium text-[#12324D]"
-                  >
-                    <span className="font-semibold">{tool.title}</span>
-                    <span className="text-[10px] text-[#C75A4B] font-bold">
-                      {tool.badge} →
-                    </span>
-                  </Link>
+                    colorVariant="terracotta"
+                    className="p-3.5"
+                  />
                 ))}
               </div>
-            </div>
+            </section>
           </div>
         </div>
       </div>

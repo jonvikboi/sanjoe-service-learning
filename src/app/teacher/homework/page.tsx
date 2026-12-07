@@ -1,25 +1,14 @@
-import { ClipboardList } from "lucide-react";
 import { DashboardLayoutShell } from "@/components/dashboard/dashboard-layout-shell";
-import { ModulePlaceholder } from "@/components/dashboard/module-placeholder";
+import { TeacherHomeworkManagerView } from "@/components/lms/teacher/homework-manager-view";
 import { MOCK_TEACHER } from "@/lib/mock-data/users";
+import { getTeacherHomework } from "@/lib/services/lms-service";
 
-export default function TeacherHomeworkPage() {
+export default async function TeacherHomeworkPage() {
+  const homework = await getTeacherHomework();
+
   return (
     <DashboardLayoutShell user={MOCK_TEACHER}>
-      <ModulePlaceholder
-        title="Homework Assignment Manager"
-        category="Faculty Portal"
-        description="Create homework tasks, set submission deadlines, attach problem worksheets, and publish assignments to assigned classes."
-        icon={ClipboardList}
-        backHref="/teacher/dashboard"
-        features={[
-          "Interactive homework authoring with Zod schema validation",
-          "Due date and time selection with automated student alerts",
-          "Optional PDF exercise attachment via Cloud / GridFS Storage",
-          "Per-class assignment history & archiving",
-          "Direct link to submission review table",
-        ]}
-      />
+      <TeacherHomeworkManagerView initialHomework={homework} />
     </DashboardLayoutShell>
   );
 }
